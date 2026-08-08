@@ -1,0 +1,6 @@
+host: localhost
+user: ${USER}
+port: 22
+clients:
+  - hermes
+  - openclaw

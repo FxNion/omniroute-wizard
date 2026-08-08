@@ -1,0 +1,7 @@
+host: localhost
+mode: docker-compose
+clients:
+  - hermes
+  - openclaw
+  - buzz
+omniroute_url: http://host.docker.internal:20128

@@ -1,0 +1,17 @@
+host: agents.example.com
+user: debian
+port: 22
+target_dir: ~/.config/omniroute-wizzard
+
+clients:
+  - hermes
+  - openclaw
+  - buzz
+
+restart:
+  - systemctl --user restart hermes.service || true
+  - systemctl --user restart openclaw.service || true
+
+healthcheck:
+  - test -f ~/.hermes/config.yaml
+  - test -f ~/.openclaw/openclaw.json

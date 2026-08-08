@@ -1,0 +1,6 @@
+enabled: true
+adapter: hermes
+target: .hermes/config.yaml
+model: dev
+reasoning_model: reasoning
+fast_model: dev-fast

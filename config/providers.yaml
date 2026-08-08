@@ -1,0 +1,7 @@
+providers:
+  - github
+  - gemini
+  - groq
+  - nvidia
+  - openrouter
+  - huggingface

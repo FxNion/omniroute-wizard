@@ -1,0 +1,6 @@
+enabled: true
+adapter: vscode
+target: Library/Application Support/Code/User/chatLanguageModels.json
+model: auto/coding
+reasoning_model: auto
+fast_model: auto/fast

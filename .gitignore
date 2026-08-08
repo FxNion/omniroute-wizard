@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store
+export/
+backup-*.tar.gz
+.env
+*.bak-*
+AGENTS.md
+
+runtime/

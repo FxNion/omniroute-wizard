@@ -1,0 +1,13 @@
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: omniroute-hermes
+    restart: unless-stopped
+    command: gateway run
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - "${HERMES_CONFIG_DIR:-../../../runtime/hermes/.hermes}:/opt/data:ro"
+    ports:
+      - "127.0.0.1:8642:8642"
+      - "127.0.0.1:9119:9119"

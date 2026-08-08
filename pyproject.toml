@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omniroute-wizzard"
+version = "3.1.2"
+description = "Gestion déclarative multi-hôtes pour OmniRoute et agents IA."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+omniroute-wizzard = "omniroute_wizzard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["omniroute_wizzard*"]

@@ -1,0 +1,6 @@
+enabled: true
+adapter: openclaw
+target: .openclaw/openclaw.json
+model: dev
+reasoning_model: reasoning
+fast_model: dev-fast

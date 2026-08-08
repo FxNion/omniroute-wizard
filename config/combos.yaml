@@ -1,0 +1,11 @@
+version: 1
+combos:
+  dev:
+    name: Dev
+    strategy: auto
+  reasoning:
+    name: Reasoning
+    strategy: auto
+  dev-fast:
+    name: Dev Fast
+    strategy: auto

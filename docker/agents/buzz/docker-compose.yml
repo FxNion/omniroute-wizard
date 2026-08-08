@@ -1,0 +1,9 @@
+services:
+  buzz:
+    image: "${BUZZ_IMAGE:-ghcr.io/block/buzz:latest}"
+    container_name: omniroute-buzz
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - "${BUZZ_CONFIG_DIR:-../../../runtime/buzz/.config/buzz}/omniroute.env"
