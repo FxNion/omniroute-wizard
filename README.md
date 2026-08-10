@@ -1,22 +1,28 @@
 # OmniRoute Wizzard
 
-Assistant de démarrage pour OmniRoute.
+Assistant de démarrage rapide pour OmniRoute.
 
-OmniRoute Wizzard prépare les outils IA locaux ou distants pour utiliser une
-instance OmniRoute sans recopier les mêmes URL, clés API et fichiers de config à
-la main. Le projet fournit une configuration déclarative, versionnable, puis
-génère ou installe les fichiers attendus par Hermes, OpenClaw, Buzz et VS Code.
+OmniRoute Wizzard aide d'abord à démarrer vite avec OmniRoute : s'inscrire en
+série à des modèles d'IA gratuits ou payants, déclarer les accès, puis brancher
+les outils de travail sur une même configuration.
 
-Objectif simple : passer plus vite de "OmniRoute tourne" à "mes agents IA
-utilisent OmniRoute correctement".
+Le reste du projet sert de bonus utile : configuration déclarative,
+versionnable, exports clients, agents locaux, déploiement distant et contrôles.
+Objectif simple : passer plus vite de "j'ai accès à plusieurs modèles" à
+"VS Code, Hermes, OpenClaw et Buzz utilisent OmniRoute correctement".
 
 ## Pourquoi
 
-Démarrer avec OmniRoute implique souvent plusieurs petites étapes répétitives :
+Démarrer avec OmniRoute commence souvent par une étape très concrète :
+s'inscrire à plusieurs fournisseurs et modèles d'IA, gratuits ou non, puis
+mettre ces accès derrière OmniRoute.
 
-- déclarer l'URL OmniRoute;
-- choisir les modèles ou combos à exposer;
-- configurer plusieurs clients IA avec des formats différents;
+Sans wizzard, il faut ensuite refaire plusieurs petites étapes répétitives :
+
+- déclarer les providers et modèles disponibles;
+- choisir les modèles ou combos à exposer dans OmniRoute;
+- configurer VS Code pour utiliser OmniRoute;
+- configurer Hermes, OpenClaw et Buzz avec des formats différents;
 - éviter de committer les clés API;
 - tester une config avant de l'installer;
 - refaire la même configuration sur une autre machine ou un VPS.
@@ -26,6 +32,8 @@ forme pour chaque outil.
 
 ## Ce que fait le wizzard
 
+- Aide à organiser l'inscription et l'activation en série des modèles IA.
+- Centralise les providers, combos, clients et endpoints dans `config/`.
 - Configure Hermes, OpenClaw, Buzz et VS Code Custom Endpoint.
 - Génère les fichiers de configuration depuis des YAML lisibles.
 - Lance des agents locaux avec Docker Compose.
@@ -80,7 +88,19 @@ Vérifier :
 
 ## Démarrage rapide
 
-1. Lancer ou vérifier OmniRoute.
+1. S'inscrire en série aux modèles d'IA.
+
+Créer ou compléter les accès chez les providers souhaités, puis renseigner les
+modèles exposés à OmniRoute dans :
+
+```text
+config/providers.yaml
+config/combos.yaml
+```
+
+Garder les vraies clés API dans des variables d'environnement, pas dans Git.
+
+2. Paramétrer VS Code pour utiliser OmniRoute.
 
 Par défaut, le wizzard cible :
 
@@ -88,7 +108,7 @@ Par défaut, le wizzard cible :
 http://localhost:20128
 ```
 
-2. Configurer l'endpoint.
+Configurer l'endpoint :
 
 ```yaml
 # config/endpoint.yaml
@@ -96,25 +116,36 @@ url: http://localhost:20128
 api_key: ${OMNIROUTE_API_KEY:-sk_omniroute}
 ```
 
-3. Vérifier la configuration.
+Vérifier la configuration VS Code :
+
+```bash
+./omniroute_wizzard doctor --client vscode
+./omniroute_wizzard configure vscode --dry-run
+```
+
+3. Paramétrer Hermes, OpenClaw et Buzz pour utiliser OmniRoute.
+
+Vérifier toute la configuration :
 
 ```bash
 ./omniroute_wizzard doctor
 ```
 
-4. Générer une config client.
+Générer les configurations clients :
 
 ```bash
 ./omniroute_wizzard export hermes --clean
+./omniroute_wizzard export openclaw --clean
+./omniroute_wizzard export buzz --clean
 ```
 
-Le fichier généré se trouve dans :
+Exemple de fichier généré pour Hermes :
 
 ```text
 export/hermes/.hermes/config.yaml
 ```
 
-5. Lancer un agent local si besoin.
+Lancer un agent local si besoin :
 
 ```bash
 ./omniroute_wizzard local hermes --dry-run
